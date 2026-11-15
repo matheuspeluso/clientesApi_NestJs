@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: postgres_clientesapi
+    restart: always
+    environment:
+      POSTGRES_DB: bd_clientesapi
+      POSTGRES_USER: loguin_sistema
+      POSTGRES_PASSWORD: password_sistema
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
